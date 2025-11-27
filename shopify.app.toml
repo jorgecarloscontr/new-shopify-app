@@ -1,0 +1,32 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "172d8cb4dd307c224dd27a977beffa5c"
+name = "wishlist app"
+application_url = "https://wishlist.nst.lat/"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+[access_scopes]
+scopes = "write_app_proxy"
+
+[app_proxy]
+url = "/app-proxy"
+prefix = "apps"
+subpath = "wishlist-api"
+
+[auth]
+redirect_urls = [ "https://wishlist.nst.lat/api/auth" ]
